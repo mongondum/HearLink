@@ -14,10 +14,36 @@
 ### Mission
 Build a free, offline assistive-listening prototype for everyday communication, using
 ordinary consumer hardware. No ads, accounts, subscriptions, analytics, cloud processing
-or audio recording. Public source is intended to be licensed under Apache-2.0. This ZIP
-does not create a public GitHub repository.
+or audio recording. The project is open source under Apache-2.0.
 
-### V0.1 — Audio Bridge
+### Phase 1 — Start with the equipment already available
+
+No external microphone, USB receiver, or custom hardware is required for the first
+proof of concept. The intended setup is:
+
+```text
+Speech -> Android phone's built-in microphone
+       -> Android audio bridge -> Bluetooth media audio (A2DP)
+       -> existing bone-conduction headphones
+```
+
+First evaluate whether existing Android software can provide this route in a
+controlled bench setup. Record the phone model, Android version and headset model,
+actual input/output routes, stability, latency and limitations. Bluetooth media
+compatibility is not assumed. Keep the headphones off the head during bench testing;
+read [safety and limitations](docs/SAFETY.md) first. No human listening test or
+clinical use is authorized by this plan.
+
+If existing software is inadequate, adapt the Kotlin/Jetpack Compose prototype to
+explicitly select and verify the built-in microphone and Bluetooth A2DP output,
+retaining the existing muted start, digital peak cap, stop-on-route-change,
+emergency stop and offline-only design. Do not fall back to the phone speaker.
+
+**Implementation status:** the current source still supports USB microphones only.
+Built-in microphone support is the next development target, not an implemented
+or tested feature. The USB path documented below is retained for a later phase.
+
+### Existing V0.1.0-alpha source — USB Audio Bridge
 
 ```text
 Speaker -> clip-on wireless mic -> USB-C receiver (USB Audio Class)
@@ -47,7 +73,7 @@ Speaker -> clip-on wireless mic -> USB-C receiver (USB Audio Class)
 - Initial signal cap is an engineering precaution, not a validated sound exposure limit.
   The code intentionally does **not** boost signals above unity in V0.1.
 
-### Quick start
+### Existing USB alpha — bench-only build instructions
 1. Read [safety and limitations](docs/SAFETY.md).
 2. Install Android Studio, SDK 35, JDK 17 and Gradle 8.9; see [build guide](docs/BUILD.md).
 3. Build a debug APK, then conduct the [bench test protocol](docs/TEST.md) with the
@@ -62,7 +88,7 @@ Speaker -> clip-on wireless mic -> USB-C receiver (USB Audio Class)
 - `docs/`: build, architecture, safety, test and roadmap.
 - `ios/`, `firmware/esp32/`, `hardware/`: reserved for future contributors.
 - `tests/`: hardware test template.
-- `.github/workflows/android.yml`: proposed GitHub Actions build (not yet run).
+- `.github/workflows/android.yml`: GitHub Actions build workflow (see Actions for results).
 
 ### Status
 Source files and ZIP structure checked; Android SDK and Gradle were unavailable in
